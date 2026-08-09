@@ -5,7 +5,7 @@ STOP=10
 
 kill_monitor() {
     for pid in $(ps -w | grep "monitor.sh" | grep -v grep | awk '{print $1}'); do
-        kill -15 "$pid" 2>/dev/null  # 发送 15 (TERM) 信号，让它体面地触发 cleanup
+        kill -15 "$pid" 2>/dev/null
     done
 }
 
