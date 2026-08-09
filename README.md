@@ -54,6 +54,14 @@ SMS JSON → 转发到 Webhook
 
 > 烽火 LG6851F 光猫原厂 OpenWrt 系统通常已内置上述命令，可直接使用。
 
+## 前置条件
+
+本工具需要以 SSH 方式登录光猫来部署脚本。如果光猫尚未解锁 SSH，请先参考恩山无线论坛的刷机教程：
+
+- [烽火PRO LG6851F mtkflash tool 刷机解锁 SSH 和 ADB 接口](https://www.right.com.cn/forum/thread-8473603-1-1.html)
+
+使用教程中的 mtkflash tool 刷机后即可解锁 SSH 与 ADB 接口，之后就能通过 SSH 进入光猫系统部署本工具。
+
 ## 快速开始
 
 ### 1. 部署脚本
