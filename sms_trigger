@@ -4,18 +4,20 @@ USE_PROCD=1
 START=99
 STOP=10
 
-# Webhook 接收地址
-export WEBHOOK="http://example.com:8000/api/sms"
-export WEBHOOK_TOKEN="change-this-webhook-token"
-
-export BASE='http://127.0.0.1'
-export FH_USER='admin'
-export FH_PASS='你的密码'
-
 start_service() {
     procd_open_instance
-    # 核心逻辑：管道读取 ubus 事件流，/data/sms.sh 替换成你存放脚本的位置
-    procd_set_param command /bin/sh -c 'ubus listen | while read -r line; do echo "$line" | grep -q "cpe_new_sms_notify" && /data/sms.sh; done'
+    
+    # 1. 显式注入所有环境变量
+    procd_set_param env \
+        WEBHOOK="http://example.com:8000/api/sms" \
+        WEBHOOK_TOKEN="change-this-webhook-token" \
+        BASE="http://127.0.0.1" \
+        FH_USER="admin" \
+        FH_PASS="你的密码"
+
+    # 2. 运行 monitor
+    procd_set_param command /data/sms/monitor.sh
+    
     procd_set_param respawn
     procd_set_param stdout 1
     procd_set_param stderr 1
