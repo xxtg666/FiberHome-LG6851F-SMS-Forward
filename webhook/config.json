@@ -1,0 +1,26 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "path": "/api/sms",
+    "token": "change-this-webhook-token"
+  },
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 465,
+    "security": "ssl",
+    "username": "sender@example.com",
+    "password": "smtp-app-password",
+    "from": "sender@example.com",
+    "to": [
+      "receiver@example.com"
+    ],
+    "timeout": 20
+  },
+  "mail": {
+    "format": "plain",
+    "subject": "[LG6851F SMS] {sender}",
+    "body": "Sender: {sender}\nTime: {timestamp}\n\n{content}\n",
+    "html_body": "<h3>New SMS</h3><p><b>Sender:</b> {sender}</p><p><b>Time:</b> {timestamp}</p><p>{content}</p>"
+  }
+}
