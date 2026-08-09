@@ -6,6 +6,7 @@ STOP=10
 
 # Webhook 接收地址
 export WEBHOOK="http://example.com:8000/api/sms"
+export WEBHOOK_TOKEN="change-this-webhook-token"
 
 export BASE='http://127.0.0.1'
 export FH_USER='admin'

@@ -7,6 +7,7 @@ FH_USER="${FH_USER:-admin}"
 FH_PASS="${FH_PASS:-passwd}"
 SKIP_LOGIN="${SKIP_LOGIN:-0}"
 WEBHOOK="${WEBHOOK:-}"
+WEBHOOK_TOKEN="${WEBHOOK_TOKEN:-}"
 
 RSA_PEM=/tmp/lg6851f_rsa.pem
 RSA_BIN=/tmp/lg6851f_rsa.bin
@@ -310,6 +311,7 @@ printf '%s\n' "$SMS_JSON"
 if [ -n "$WEBHOOK" ]; then
     curl -fsS \
       -H 'Content-Type: application/json' \
+      -H "X-Webhook-Token: $WEBHOOK_TOKEN" \
       --data-binary "$SMS_JSON" \
       "$WEBHOOK"
 fi
