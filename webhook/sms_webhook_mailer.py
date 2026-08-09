@@ -164,9 +164,15 @@ def send_email(
         raise RuntimeError("smtp.to must contain at least one address")
 
     security = str(smtp_config.get("security", "ssl")).lower()
+    if security in {"no", "none", "plain"}:
+        security = "none"
+    if security not in {"ssl", "starttls", "none"}:
+        raise RuntimeError(f"Unsupported SMTP security mode: {security}")
+
     default_port = 465 if security == "ssl" else 587
     port = int(smtp_config.get("port", default_port))
     timeout = int(smtp_config.get("timeout", 20))
+    verify_tls = bool(smtp_config.get("verify_tls", True))
 
     subject_sender = re.sub(r"[\r\n]+", " ", message.sender or "unknown")
     values = {
@@ -198,22 +204,32 @@ def send_email(
         )
         mail.set_content(body_template.format(**values))
 
-    if security == "ssl":
-        client: smtplib.SMTP = smtplib.SMTP_SSL(
-            host,
-            port,
-            context=ssl.create_default_context(),
-            timeout=timeout,
-        )
-    else:
-        client = smtplib.SMTP(host, port, timeout=timeout)
+    tls_context = (
+        ssl.create_default_context()
+        if verify_tls
+        else ssl._create_unverified_context()
+    )
+    client: smtplib.SMTP | None = None
+    try:
+        if security == "ssl":
+            client = smtplib.SMTP_SSL(host, port, context=tls_context, timeout=timeout)
+        else:
+            client = smtplib.SMTP(host, port, timeout=timeout)
 
-    with client:
+        client.ehlo()
         if security == "starttls":
-            client.starttls(context=ssl.create_default_context())
+            client.starttls(context=tls_context)
+            client.ehlo()
         if username:
             client.login(username, password)
         client.send_message(mail, to_addrs=recipients)
+    finally:
+        if client is not None:
+            try:
+                client.quit()
+            except smtplib.SMTPServerDisconnected:
+                # Some SMTP servers close immediately after accepting DATA.
+                pass
 
 
 def load_config(path: Path) -> dict[str, Any]:

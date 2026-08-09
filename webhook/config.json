@@ -15,7 +15,8 @@
     "to": [
       "receiver@example.com"
     ],
-    "timeout": 20
+    "timeout": 20,
+    "verify_tls": true
   },
   "mail": {
     "format": "plain",
