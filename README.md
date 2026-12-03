@@ -76,8 +76,17 @@ webhook/sms_webhook_mailer.py → SMTP 邮件推送
 
 本工具需要以 SSH 方式登录 CPE 来部署脚本。如果 CPE 尚未解锁 SSH，请先参考恩山无线论坛的刷机教程：
 
-- [烽火PRO LG6851F mtkflash tool 刷机解锁 SSH 和 ADB 接口](https://www.right.com.cn/forum/thread-8473603-1-1.html)
+- ~~烽火PRO LG6851F mtkflash tool 刷机解锁 SSH 和 ADB 接口~~ 原帖主已删除教程内容
+<details>
+<summary>刷机相关文件下载（点击展开）</summary>
+        
+- 百度网盘：https://pan.baidu.com/s/1XER2MMU_YWkDzDcS2MKbfA?pwd=s46i
+  
+- OneDrive：https://1drv.ms/f/c/667c920bebc78d0b/IgB0-L-XPvIwSZQ_aHuhlxpHAbIJ9xGJ8bRtzPpzsnaiQnQ?e=IhdFoh
+  
+两个链接的文件相同，具体怎么用问AI就可以了
 
+</details>
 使用教程中的 mtkflash tool 刷机后即可解锁 SSH 与 ADB 接口，之后就能通过 SSH 进入 CPE 系统部署本工具。
 
 ## 快速开始
