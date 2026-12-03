@@ -84,7 +84,9 @@ webhook/sms_webhook_mailer.py → SMTP 邮件推送
   
 - OneDrive：https://1drv.ms/f/c/667c920bebc78d0b/IgB0-L-XPvIwSZQ_aHuhlxpHAbIJ9xGJ8bRtzPpzsnaiQnQ?e=IhdFoh
   
-两个链接的文件相同，具体怎么用问AI就可以了
+`FG370 SDK文件.rar` 和 `T830-MT6990-烽火pro-LG6851F移植sdk源碼.rar` 只在百度网盘有，不过刷机过程中用不上
+
+具体怎么用问AI就可以了
 
 </details>
 使用教程中的 mtkflash tool 刷机后即可解锁 SSH 与 ADB 接口，之后就能通过 SSH 进入 CPE 系统部署本工具。
